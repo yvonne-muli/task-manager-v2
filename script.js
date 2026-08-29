@@ -7,5 +7,11 @@ taskBtn.addEventListener("click", function() {
     const li = document.createElement("li");
     li.textContent = taskText;
     taskList.appendChild(li);
+
+    li.addEventListener("click", function() {
+      li.classList.toggle("completed");  
+    
+});
     taskInput.value = "";
 });
+
