@@ -5,11 +5,24 @@ const taskList = document.getElementById("taskList");
 taskBtn.addEventListener("click", function() {
     const taskText = taskInput.value;
     const li = document.createElement("li");
-    li.textContent = taskText;
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
+    li.appendChild(span);
+
     taskList.appendChild(li);
 
-    li.addEventListener("click", function() {
-      li.classList.toggle("completed");  
+
+    const deleteBtn=document.createElement("button");
+    deleteBtn.textContent="delete";
+    li.appendChild(deleteBtn);
+
+    deleteBtn.addEventListener("click", function() {
+        li.remove();
+    })
+
+    span.addEventListener("click", function() {
+      span.classList.toggle("completed");  
     
 });
     taskInput.value = "";
