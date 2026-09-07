@@ -4,9 +4,8 @@ const taskList = document.getElementById("taskList");
 const errorMsg = document.getElementById("errorMsg");
 
 
-
-taskBtn.addEventListener("click", function() {
-    const taskText=taskInput.value;
+function addTask () {
+     const taskText=taskInput.value;
     const li=document.createElement("li");
 
     if(taskText.trim()==="") {
@@ -32,6 +31,22 @@ taskBtn.addEventListener("click", function() {
 
         taskInput.value = "";
         errorMsg.textContent = "";
-    }
+
+
+}
+};
+
+
+taskBtn.addEventListener("click", function() {
+    addTask();
 });
+
+
+    taskInput.addEventListener("keydown", function(event) {
+        if(event.key==="Enter") {
+            addTask();
+    }
+    });
+   
+    
 
