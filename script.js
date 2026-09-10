@@ -2,6 +2,7 @@ const taskInput = document.getElementById("taskInput");
 const taskBtn = document.getElementById("taskBtn");
 const taskList = document.getElementById("taskList");
 const errorMsg = document.getElementById("errorMsg");
+const taskCount = document.getElementById("taskCount");
 
 
 function addTask () {
@@ -23,6 +24,7 @@ function addTask () {
 
         deleteBtn.addEventListener("click", function() {
             li.remove ();
+            updatetaskCount();
         });
         
         span.addEventListener("click", function() {
@@ -32,10 +34,15 @@ function addTask () {
         taskInput.value = "";
         errorMsg.textContent = "";
 
+        updatetaskCount();
 
 }
 };
 
+function updatetaskCount () {
+    const count = taskList.children.length;
+    taskCount.textContent = count  +  " tasks left";
+}
 
 taskBtn.addEventListener("click", function() {
     addTask();
